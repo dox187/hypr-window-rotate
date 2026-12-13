@@ -1,3 +1,10 @@
+hypr-window-rotate (0.57.2+1) unstable; urgency=medium
+
+  * Release for Hyprland 0.57.2. No source changes, the hooked functions
+    are unchanged since 0.57.0.
+
+ -- dox187 <1054544+dox187@users.noreply.github.com>  Sun, 13 Dec 2026 12:00:00 +0100
+
 hypr-window-rotate (0.57.0+1) unstable; urgency=medium
 
   * Port to Hyprland 0.57.0. The version is now the targeted Hyprland

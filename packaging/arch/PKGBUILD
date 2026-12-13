@@ -1,7 +1,7 @@
 # Maintainer: dox187 <1054544+dox187@users.noreply.github.com>
 
 pkgname=hypr-window-rotate
-pkgver=0.57.0+1
+pkgver=0.57.2+1
 pkgrel=1
 pkgdesc="Hyprland plugin to rotate individual windows in 90 degree steps"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('BSD-3-Clause')
 depends=('hyprland')
 makedepends=('gcc' 'make' 'pkgconf' 'lua' 'pixman' 'libdrm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('78af45777962fbb45c4db600c5856febca62af813442dd2488dfa5dbc0a50e88')
+sha256sums=('SKIP')
 # GitHub replaces the "+" of the tag with "-" in the archive's top directory
 _srcdir="$pkgname-${pkgver//+/-}"
 

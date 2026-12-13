@@ -1,4 +1,4 @@
-VERSION   ?= 0.57.0+1
+VERSION   ?= 0.57.2+1
 
 CXX       ?= g++
 CXXFLAGS  ?= -O2 -g

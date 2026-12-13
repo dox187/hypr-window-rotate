@@ -25,10 +25,9 @@ Hyprland plugins are locked to the exact Hyprland build they were compiled again
 
 | Distribution | Hyprland | Plugin release | Status |
 | --- | --- | --- | --- |
-| Fedora 44 (copr `lionheartp/Hyprland`) | 0.57.0 | 0.57.0+1 | Tested at runtime, RPM builds |
-| Arch Linux (`extra`) | 0.57.0 | 0.57.0+1 | Package builds and installs, all hook targets present |
-| Debian sid | 0.57.0 | 0.57.0+1 | Package builds and installs, all hook targets present |
-| Debian forky | 0.56.2 | 0.1.0 | See the [0.1.0 release](https://github.com/dox187/hypr-window-rotate/releases/tag/v0.1.0) |
+| Fedora 44 (copr `lionheartp/Hyprland`) | 0.57.2 | 0.57.2+1 | Tested at runtime, RPM builds |
+| Arch Linux (`extra`) | 0.57.2 | 0.57.2+1 | Package builds and installs, all hook targets present |
+| Debian sid / forky | 0.57.2 | 0.57.2+1 | Package builds and installs, all hook targets present |
 | Ubuntu 26.10 | 0.56.2 | 0.1.0 | See the [0.1.0 release](https://github.com/dox187/hypr-window-rotate/releases/tag/v0.1.0) |
 | Debian 13 trixie (backports) | 0.55.2 | none | Not supported: older Hyprland internals |
 | Ubuntu 26.04 LTS | 0.53.3 | none | Not supported: older Hyprland internals, no Lua config |
@@ -39,12 +38,12 @@ The plugin hooks some Hyprland internals, so a new Hyprland release usually need
 
 ### Prebuilt packages
 
-The [latest release](https://github.com/dox187/hypr-window-rotate/releases/latest) has packages for Fedora 44 (copr `lionheartp/Hyprland`), Arch Linux and Debian sid. Each package fits only the exact `hyprland` package listed in the release notes, and the package manager will refuse it otherwise. If your Hyprland is different, build the package yourself as shown below.
+The [latest release](https://github.com/dox187/hypr-window-rotate/releases/latest) has packages for Fedora 44 (copr `lionheartp/Hyprland`), Arch Linux and Debian sid/forky. Each package fits only the exact `hyprland` package listed in the release notes, and the package manager will refuse it otherwise. If your Hyprland is different, build the package yourself as shown below.
 
 ```sh
-sudo dnf install ./hypr-window-rotate-0.57.0+1-1.fc44.x86_64.rpm         # Fedora
-sudo pacman -U hypr-window-rotate-0.57.0+1-1-x86_64.pkg.tar.zst          # Arch
-sudo apt install ./hypr-window-rotate_0.57.0+1_debian-sid_amd64.deb      # Debian sid
+sudo dnf install ./hypr-window-rotate-0.57.2+1-1.fc44.x86_64.rpm         # Fedora
+sudo pacman -U hypr-window-rotate-0.57.2+1-1-x86_64.pkg.tar.zst          # Arch
+sudo apt install ./hypr-window-rotate_0.57.2+1_debian-sid_amd64.deb      # Debian sid/forky
 ```
 
 ### Arch Linux
@@ -66,24 +65,24 @@ sudo dnf install rpm-build gcc-c++ make hyprland-devel lua-devel
 git clone https://github.com/dox187/hypr-window-rotate
 cd hypr-window-rotate
 mkdir -p ~/rpmbuild/SOURCES
-curl -L -o ~/rpmbuild/SOURCES/hypr-window-rotate-0.57.0+1.tar.gz \
-    https://github.com/dox187/hypr-window-rotate/archive/v0.57.0+1/hypr-window-rotate-0.57.0+1.tar.gz
+curl -L -o ~/rpmbuild/SOURCES/hypr-window-rotate-0.57.2+1.tar.gz \
+    https://github.com/dox187/hypr-window-rotate/archive/v0.57.2+1/hypr-window-rotate-0.57.2+1.tar.gz
 rpmbuild -bb packaging/rpm/hypr-window-rotate.spec
-sudo dnf install ~/rpmbuild/RPMS/x86_64/hypr-window-rotate-0.57.0+1-1.*.rpm
+sudo dnf install ~/rpmbuild/RPMS/x86_64/hypr-window-rotate-0.57.2+1-1.*.rpm
 ```
 
 The plugin is installed to `/usr/lib64/hyprland/hypr-window-rotate.so`.
 
 ### Debian / Ubuntu (deb)
 
-This works on Debian sid, which ships Hyprland 0.57.0 (`hyprland-dev`). For Hyprland 0.56.2 (Debian forky, Ubuntu 26.10) check out the `v0.1.0` tag first.
+This works on Debian sid and forky, which ship Hyprland 0.57.2 (`hyprland-dev`). For Hyprland 0.56.2 (Ubuntu 26.10) check out the `v0.1.0` tag first, for Hyprland 0.57.0 the `v0.57.0+1` tag.
 
 ```sh
 sudo apt install build-essential debhelper hyprland-dev liblua5.4-dev libpixman-1-dev libdrm-dev pkgconf
 git clone https://github.com/dox187/hypr-window-rotate
 cd hypr-window-rotate
 dpkg-buildpackage -b -us -uc
-sudo apt install ../hypr-window-rotate_0.57.0+1_*.deb
+sudo apt install ../hypr-window-rotate_0.57.2+1_*.deb
 ```
 
 The plugin is installed to `/usr/lib/hyprland/plugins/hypr-window-rotate.so`.
@@ -159,6 +158,10 @@ When no window is rotated, every hook returns straight to the original function.
 - The rotation is not persistent: it is gone when the window closes or Hyprland restarts.
 
 ## Changelog
+
+### 0.57.2+1 (2026-12-13), for Hyprland 0.57.2
+
+- Built for Hyprland 0.57.2, which refuses the 0.57.0+1 build. No source changes: the hooked functions are the same as in 0.57.0. Hyprland 0.57.1 was skipped.
 
 ### 0.57.0+1 (2026-11-02), for Hyprland 0.57.0
 
