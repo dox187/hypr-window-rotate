@@ -10,7 +10,7 @@ license=('BSD-3-Clause')
 depends=('hyprland')
 makedepends=('gcc' 'make' 'pkgconf' 'lua' 'pixman' 'libdrm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('65c7b3247a50002071c2d7270b9cf8fae047e3d8c64068fe4b21e448cd7c785b')
 # GitHub replaces the "+" of the tag with "-" in the archive's top directory
 _srcdir="$pkgname-${pkgver//+/-}"
 
